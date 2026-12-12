@@ -1,0 +1,74 @@
+[
+    {
+        "when": "Python",
+        "title": "NeuroCAPs",
+        "detail": "A Python package for identifying recurring brain activity patterns in fMRI data, combining parallel time-series extraction, k-means clustering, and motion quality control.",
+        "note": "Published in JOSS and on PyPI; 94% test coverage across Linux, macOS, and Windows.",
+        "links": [
+            {
+                "text": "GitHub",
+                "url": "https://github.com/donishadsmith/neurocaps"
+            },
+            {
+                "text": "Docs",
+                "url": "https://neurocaps.readthedocs.io/"
+            },
+            {
+                "text": "Paper",
+                "url": "https://doi.org/10.21105/joss.08196"
+            }
+        ]
+    },
+    {
+        "when": "Python, Rust",
+        "title": "BIDS-Aid",
+        "detail": "A Python toolkit for getting fMRI studies analysis-ready: it builds BIDS datasets without the original DICOM files, extracts task timing from Presentation and E-Prime logs, and audits data quality.",
+        "note": "Also renders cortical-surface movies. Rust extension for multithreaded compression; wheels for x86-64 and ARM.",
+        "links": [
+            {
+                "text": "GitHub",
+                "url": "https://github.com/donishadsmith/bidsaid"
+            },
+            {
+                "text": "Docs",
+                "url": "https://bidsaid.readthedocs.io/"
+            }
+        ]
+    },
+    {
+        "when": "Rust, Lua, Arm/Thumb Assembly",
+        "title": "Engram",
+        "detail": "A Game Boy, Game Boy Color, and Game Boy Advance emulator with compressed save states, snapshot-based rewind, 0.25x-10x speed control, and screenshot, GIF, and video capture.",
+        "note": "Includes GBA audio and video debuggers and a Lua editor for scripted input, live memory edits, breakpoints, and watchpoints. Verified with my own ARM test ROMs; releases for Linux, Windows, and macOS.",
+        "links": [
+            {
+                "text": "GitHub",
+                "url": "https://github.com/donishadsmith/Engram"
+            }
+        ]
+    },
+    {
+        "when": "Python, Bash, JavaScript, HTML/CSS",
+        "title": "NeuroPipelines",
+        "detail": "Containerized fMRI pipelines for high-performance computing: brain activation (GLM), task-dependent connectivity (gPPI), group analyses, and automated HTML reports.",
+        "note": "",
+        "links": [
+            {
+                "text": "GitHub",
+                "url": "https://github.com/donishadsmith/NeuroPipelines"
+            }
+        ]
+    },
+    {
+        "when": "R",
+        "title": "vswift",
+        "detail": "An R package for comparing classification models through a common interface, with stratified sampling, parallel cross-validation, and nested cross-validation for regularized regression.",
+        "note": "",
+        "links": [
+            {
+                "text": "GitHub",
+                "url": "https://github.com/donishadsmith/vswift"
+            }
+        ]
+    }
+]

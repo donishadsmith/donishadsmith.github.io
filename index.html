@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Donisha D. Smith</title>
+        <meta name="description" content="Research software engineer and cognitive neuroscientist. Open-source software, publications, and cool stuff.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+        <style>
+            html {
+                scroll-padding-top: 100px;
+                scroll-behavior: smooth;
+            }
+
+            section {
+                scroll-margin-top: 24px;
+            }
+
+            .menu_bar {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px 24px;
+                margin-bottom: 32px;
+            }
+
+            .menu_bar {
+                position: sticky;
+                top: 0;
+                background-color: #000000;
+                z-index: 100;
+                padding: 12px 0;
+            }
+
+            .menu_bar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px 24px;
+            }
+
+            .menu_bar nav a {
+                font-size: 14px;
+                color: var(--dim);
+                text-decoration: none;
+                padding: 6px 0;
+            }
+
+            .menu_bar nav a:hover {
+                color: var(--bright);
+            }
+
+            .theme_toggle {
+                font: inherit;
+                font-size: 14px;
+                color: var(--dim);
+                background: none;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 6px 12px;
+                cursor: pointer;
+                display: flex;
+                gap: 10px;
+            }
+
+            .theme_toggle:hover {
+                color: var(--bright);
+                border-color: var(--bright);
+            }
+
+            #goofs_and_gaffs {
+                background: transparent;
+                color: #FFFFFF;;
+                border: none;
+                border-radius: 6px;
+                padding: 20px 28px;
+                font-size: 18px;
+            }
+
+            #goofs_and_gaffs::backdrop {
+                background: rgba(0, 0, 0, 1.0); /* commit to the goofs and gaffs :) */
+            }
+
+            :root {
+                --bg: #000000;
+                --text: #D4D4D4;
+                --bright: #FFFFFF;
+                --dim: #A3A3A3;
+                --line: #4D4D4D;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                background-color: var(--bg);
+                color: var(--text);
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 16px;
+                line-height: 1.6;
+            }
+
+            .page {
+                max-width: 1224px;
+                margin: 0 auto;
+                padding: 48px 24px 80px;
+            }
+
+            h1, h2, h3 {
+                margin: 0;
+                color: var(--bright);
+                line-height: 1.2;
+            }
+
+            h1 {
+                font-size: clamp(32px, 6vw, 52px);
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            h3 {
+                font-size: 18px;
+            }
+
+            p {
+                margin: 0;
+                max-width: 62ch;
+            }
+
+            a {
+                color: var(--bright);
+            }
+
+            a:hover {
+                color: var(--dim);
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            .intro_left {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                flex: 1 1 320px;
+            }
+
+            .intro {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 32px;
+                padding-bottom: 56px;
+            }
+
+            .portrait {
+                width: 375px;
+                max-width: 100%;
+                height: auto;
+            }
+
+            .role {
+                font-size: 14px;
+                color: var(--dim);
+            }
+
+            .link_row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 16px;
+                margin-top: 8px;
+            }
+
+            .icons {
+                display: inline-flex;
+            }
+
+            .icons img, .theme_toggle img {
+                display: block;
+                fill: #FFFFFF;
+            }
+
+            .icons:hover img {
+                opacity: 0.65;
+            }
+
+            .button {
+                display: inline-block;
+                background-color: var(--bright);
+                color: #000000;
+                padding: 10px 18px;
+                border-radius: 6px;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+
+            .button:hover {
+                background-color: var(--text);
+                color: #000000;
+            }
+
+            .cool {
+                display: flex;
+                flex-direction: column;
+                gap: 32px;
+                padding-top: 48px;
+                border-top: 1px solid var(--line);
+            }
+
+            .item {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .flow {
+                font-size: 14px;
+                color: var(--dim);
+            }
+
+            .clips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 24px;
+                width: 100%;
+                margin-top: 8px;
+            }
+
+            .clips figure {
+                flex: 1 1 400px;
+                min-width: 0;
+                max-width: 576px;
+                margin: 0;
+            }
+
+            .clips video {
+                display: block;
+                width: 100%;
+                height: auto;
+                outline: 1px solid var(--line);
+            }
+
+            figcaption {
+                font-size: 14px;
+                color: var(--dim);
+                margin-top: 10px;
+            }
+
+            .col {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                margin-top: 72px;
+                padding-top: 48px;
+                border-top: 1px solid var(--line);
+            }
+
+            .when, .note {
+                font-size: 14px;
+                color: var(--dim);
+            }
+
+            .subhead {
+                margin-top: 16px;
+                font-size: 18px;
+                font-weight: 400;
+                color: var(--dim);
+            }
+
+            .list {
+                display: flex;
+                flex-direction: column;
+                gap: 28px;
+                width: 100%;
+            }
+
+            .entry {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .title {
+                margin: 0;
+                max-width: 62ch;
+                font-size: 16px;
+                line-height: 1.4;
+                color: var(--bright);
+            }
+
+            .detail:empty, .note:empty, .links:empty {
+                display: none;
+            }
+
+            .links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px 20px;
+                margin-top: 4px;
+                font-size: 14px;
+            }
+
+            .email {
+                font-size: 18px;
+                font-weight: 700;
+                overflow-wrap: anywhere;
+            }
+
+            .footer {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px 32px;
+                margin-top: 72px;
+                padding-top: 24px;
+                border-top: 1px solid var(--line);
+                font-size: 14px;
+                color: var(--dim);
+            }
+
+            .pair {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 48px 150px;
+                width: 100%;
+            }
+
+            .pair > div {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                flex: 1 1 400px;
+                min-width: 0;
+                max-width: 576px;
+            }
+            
+        </style>
+    </head>
+    <body>
+        <div class="page">
+
+            <div class="menu_bar">
+                <nav>
+                    <a href="#cool">Cool Stuff</a>
+                    <a href="#software">Software</a>
+                    <a href="#publications">Publications</a>
+                    <a href="#presentations">Presentations</a>
+                    <a href="#background">Background</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+
+                <!-- always commit to the bit -->
+                <button class="theme_toggle" popovertarget="goofs_and_gaffs">
+                    <img src="assets/sun.svg" width="16" height="16">
+                    Light mode
+                </button>
+            </div>
+
+            <div id="goofs_and_gaffs" popover>No. :)</div>
+
+            <header class="intro">
+                <div class="intro_left">
+                    <h1>Donisha D. Smith</h1>
+
+                    <p class="role">Postdoctoral Researcher, Johns Hopkins School of Medicine · PhD, Cognitive Neuroscience</p>
+
+                    <p>
+                        Research software engineer and cognitive neuroscientist building Python and R packages
+                        for scientific data, automated imaging workflows, and Rust software.
+                    </p>
+
+                    <div class="link_row">
+                        <a class="button" href="data/Smith-CV.pdf" download>Download CV</a>
+
+                        <a class="icons" href="https://github.com/donishadsmith" aria-label="GitHub">
+                            <img src="assets/github-square.svg" width="28" height="32" alt="">
+                        </a>
+                    </div>
+                </div>
+
+                <img class="portrait" src="assets/pic.jpg" width="1024" height="770" alt="Donisha D. Smith">
+            </header>
+
+            <section class="cool" id="cool">
+                <h2>Cool Stuff I Made</h2>
+
+                <div class="item">
+                    <h3>WhereAmI Brain Lookup</h3>
+
+                    <p>
+                        A web app I made that tells you which brain region a coordinate lands in (kept alive by Oracle Cloud's
+                        surprisingly generous "Always Free" VM and a sprinkle of systemd).
+                    </p>
+
+                    <p class="flow">Client -&gt; Cloudflare -&gt; Caddy -&gt; Uvicorn/FastAPI -&gt; Podman (AFNI)</p>
+
+                    <a class="button" href="https://whereami-brain-lookup.com/" target="_blank" rel="noopener">Try it</a>
+                </div>
+
+                <div class="item">
+                    <h3>Your Brain on Music</h3>
+
+                    <p>
+                        I built the fMRI pipeline behind the brain movies screened at
+                        <a href="https://www.postclassical.com/concerts/2026-2027/your-brain-on-music-sound-science-and-soul/"
+                           target="_blank" rel="noopener"><em>Your Brain on Music: Sound, Science, and Soul</em></a>,
+                        a Johns Hopkins and PostClassical Ensemble concert in Washington, DC (November 2026).
+                        The originals showed two ensemble members' brains at rest and while listening to music in the scanner.
+                        The clip below was made with the movie module in my <a href="https://github.com/donishadsmith/bidsaid" target="_blank" rel="noopener">BIDS-Aid</a> package.
+                    </p>
+
+                    <div class="clips">
+                        <figure>
+                            <video src="assets/surface_movie.mp4" autoplay loop muted playsinline></video>
+                            <figcaption>Cortical surface movie of random noise because HIPAA, consent, and ethics (the originals showed names).</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <h3>Engram (GB/GBC/GBA emulator)</h3>
+
+                    <p>
+                        Some videos running on
+                        <a href="https://github.com/donishadsmith/Engram" target="_blank" rel="noopener">Engram</a>,
+                        my emulator, which I'm currently extending to PS1 (WIP). It's written in Rust because
+                        I know Rust and I refuse to debug an emulator and dangling pointers at the same time.
+                    </p>
+
+                    <div class="clips">
+                        <figure>
+                            <video src="assets/engram_rewind.mp4" autoplay loop muted playsinline></video>
+                            <figcaption>Rewind and the live sprite debugger.</figcaption>
+                        </figure>
+
+                        <figure>
+                            <video src="assets/engram_lua.mp4" autoplay loop muted playsinline></video>
+                            <figcaption>Lua scripting to force a wild encounter of Celebi (only available in Japan through an event).</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <section class="col" id="software">
+                <h2>Software</h2>
+
+                <div class="list" id="software_list"></div>
+            </section>
+
+            <section class="col" id="publications">
+                <h2>Publications</h2>
+
+                <div class="list" id="publications_list"></div>
+
+                <a href="https://scholar.google.com/citations?user=RtHtvWUAAAAJ" target="_blank" rel="noopener">Full list on Google Scholar</a>
+            </section>
+
+            <section class="col" id="presentations">
+                <h2>Presentations</h2>
+
+                <div class="list" id="presentations_list"></div>
+            </section>
+
+            <section class="col" id="background">
+                <h2>Background</h2>
+
+                <div class="pair">
+                    <div class="exp">
+                        <h3 class="subhead">Experience</h3>
+
+                        <div class="list">
+                            <article class="entry">
+                                <div class="when">Oct 2025-Current</div>
+
+                                <h4 class="title">Postdoctoral Researcher</h4>
+
+                                <p class="detail">Johns Hopkins University School of Medicine</p>
+
+                                <p class="note">
+                                    I build containerized fMRI analysis pipelines for HPC clusters, and no-install apps that let lab staff
+                                    independently generate experiment timing files, extract clinical scores from PDFs, and merge research datasets.
+                                </p>
+                            </article>
+
+                            <article class="entry">
+                                <div class="when">Aug 2019-Aug 2025</div>
+
+                                <h4 class="title">Graduate Researcher</h4>
+
+                                <p class="detail">Florida International University</p>
+
+                                <p class="note">
+                                    I developed and published a k-means clustering pipeline that measures changes in brain activity states
+                                    across repeated fMRI scans of students learning physics.
+                                </p>
+                            </article>
+
+                            <article class="entry">
+                                <div class="when">Jan-Jul 2019</div>
+
+                                <h4 class="title">Medical Laboratory Scientist I</h4>
+
+                                <p class="detail">Florida Department of Health</p>
+
+                                <p class="note">Confirmatory HIV and syphilis diagnostic testing for public health surveillance programs.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="edu">
+                        <h3 class="subhead">Education</h3>
+
+                        <div class="list">
+                            <article class="entry">
+                                <div class="when">Aug 2025</div>
+
+                                <h4 class="title">PhD, Cognitive Neuroscience</h4>
+
+                                <p class="detail">Florida International University</p>
+                            </article>
+
+                            <article class="entry">
+                                <div class="when">Aug 2022</div>
+
+                                <h4 class="title">MS, earned en route</h4>
+
+                                <p class="detail">Florida International University</p>
+                            </article>
+
+                            <article class="entry">
+                                <div class="when">Apr 2018</div>
+
+                                <h4 class="title">BS, Biological Sciences, cum laude</h4>
+
+                                <p class="detail">Florida International University</p>
+
+                                <p class="note">Honors College; QBIC (quantitative biology) track</p>
+                            </article>
+                        </div>
+                    </div>
+                </div> 
+     
+                <div class="pair">
+                    <div class="hon">
+                        <h3 class="subhead">Fellowships and Honors</h3>
+
+                        <div class="list" id="honors_list"></div>
+                    </div>
+
+                    <div class="tools">
+                        <h3 class="subhead">Technical Skills</h3>
+
+                        <div class="list">
+                            <article class="entry">
+                                <h4 class="title">Languages</h4>
+
+                                <p class="detail">Python, R, Rust (proficient); Bash (working knowledge); Lua, ARM/Thumb assembly, JavaScript, HTML/CSS (familiar)</p>
+                            </article>
+
+                            <article class="entry">
+                                <h4 class="title">Software &amp; computing</h4>
+
+                                <p class="detail">Git, GitHub Actions, SLURM, Docker, Apptainer, Podman, FastAPI, Streamlit</p>
+                            </article>
+
+                            <article class="entry">
+                                <h4 class="title">Methods &amp; tools</h4>
+
+                                <p class="detail">Machine learning, mixed-effects modeling; Nilearn, fMRIPrep, AFNI, FSL. </p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="col" id="contact">
+                <h2>Contact</h2>
+
+                <a class="email" href="mailto:donishasmith@outlook.com">donishasmith@outlook.com</a>
+
+                <div class="link_row">
+                    <a href="https://github.com/donishadsmith" target="_blank" rel="noopener">GitHub</a>
+
+                    <a href="https://www.linkedin.com/in/donisha-smith-98117b169" target="_blank" rel="noopener">LinkedIn</a>
+
+                    <a href="https://scholar.google.com/citations?user=RtHtvWUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+
+                    <a href="https://orcid.org/0000-0001-7019-3520" target="_blank" rel="noopener">ORCID</a>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>&#x00A9 2026 Donisha D. Smith</span>
+
+                <span>Powered by suffering through raw HTML, CSS, and JavaScript</span>
+            </footer>
+        </div>
+
+        <template id="entry">
+            <article class="entry">
+                <div class="when"></div>
+
+                <h3 class="title"></h3>
+
+                <p class="detail"></p>
+
+                <p class="note"></p>
+
+                <div class="links"></div>
+            </article>
+        </template>
+
+        <script src="fetch.js"></script>
+    </body>
+</html>
