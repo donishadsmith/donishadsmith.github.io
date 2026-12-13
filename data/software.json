@@ -51,11 +51,15 @@
         "when": "Python, Bash, JavaScript, HTML/CSS",
         "title": "NeuroPipelines",
         "detail": "Containerized fMRI pipelines for high-performance computing: brain activation (GLM), task-dependent connectivity (gPPI), group analyses, and automated HTML reports.",
-        "note": "",
+        "note": "Also contains a Streamlit app hub for BIDS conversion, timing files, clinical score extraction from PDFs, dataset merging, and more, packaged as a no-install Windows executable, plus the server code behind WhereAmI Brain Lookup.",
         "links": [
             {
                 "text": "GitHub",
                 "url": "https://github.com/donishadsmith/NeuroPipelines"
+            },
+            {
+                "text": "WhereAmI",
+                "url": "https://whereami-brain-lookup.com/"
             }
         ]
     },

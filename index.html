@@ -9,9 +9,17 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
         <style>
+            :root {
+                color-scheme: dark;
+                --bg: #000000;
+                --text: #D4D4D4;
+                --bright: #FFFFFF;
+                --dim: #B5B5B5;
+                --line: #4D4D4D;
+            }
+
             html {
                 scroll-padding-top: 100px;
-                scroll-behavior: smooth;
             }
 
             section {
@@ -25,12 +33,9 @@
                 align-items: center;
                 gap: 8px 24px;
                 margin-bottom: 32px;
-            }
-
-            .menu_bar {
                 position: sticky;
                 top: 0;
-                background-color: #000000;
+                background-color: var(--bg);
                 z-index: 100;
                 padding: 12px 0;
             }
@@ -72,7 +77,7 @@
 
             #goofs_and_gaffs {
                 background: transparent;
-                color: #FFFFFF;;
+                color: var(--bright);
                 border: none;
                 border-radius: 6px;
                 padding: 20px 28px;
@@ -80,15 +85,7 @@
             }
 
             #goofs_and_gaffs::backdrop {
-                background: rgba(0, 0, 0, 1.0); /* commit to the goofs and gaffs :) */
-            }
-
-            :root {
-                --bg: #000000;
-                --text: #D4D4D4;
-                --bright: #FFFFFF;
-                --dim: #A3A3A3;
-                --line: #4D4D4D;
+                background: rgba(0, 0, 0, 1.0); /* commit to the goofs and gaffs :) when system preferences are dark */
             }
 
             * {
@@ -187,7 +184,7 @@
 
             .icons img, .theme_toggle img {
                 display: block;
-                filter: invert(1); /*going back to invert, FFFFFF works on phone but not desktop, however FFFFFF works on hone browser but not desktop, figure out later*/
+                filter: invert(1);
             }
 
             .icons:hover img {
@@ -197,7 +194,7 @@
             .button {
                 display: inline-block;
                 background-color: var(--bright);
-                color: #000000;
+                color: var(--bg);
                 padding: 10px 18px;
                 border-radius: 6px;
                 text-decoration: none;
@@ -206,7 +203,7 @@
 
             .button:hover {
                 background-color: var(--text);
-                color: #000000;
+                color: var(--bg);
             }
 
             .cool {
@@ -346,6 +343,26 @@
                 flex: 1 1 400px;
                 min-width: 0;
                 max-width: 576px;
+            }
+
+            @media (prefers-color-scheme: light) {
+                :root {
+                    color-scheme: light;
+                    --bg: #FFFFFF;
+                    --text: #2B2B2B;
+                    --bright: #000000;
+                    --dim: #545454;
+                    --line: #CCCCCC;
+                }
+
+                .theme_toggle,
+                #goofs_and_gaffs {
+                    display: none;
+                }
+
+                .icons img {
+                    filter: none;
+                }
             }
             
         </style>
