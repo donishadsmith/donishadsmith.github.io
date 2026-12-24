@@ -3,35 +3,11 @@
         "when": "2026",
         "title": "Habenula alterations in resting-state functional connectivity among autistic individuals",
         "detail": "Hampson, C. L., Peraza, J. A., Guerrero, L. M., Bottenhorn, K. L., Riedel, M. C., Almuquin, F., Smith, D. D., et al.",
-        "note": "Biological Psychiatry: Cognitive Neuroscience and Neuroimaging",
+        "note": "Biological Psychiatry: Cognitive Neuroscience and Neuroimaging, 11(10), 1270-1280",
         "links": [
             {
                 "text": "doi:10.1016/j.bpsc.2026.04.014",
                 "url": "https://doi.org/10.1016/j.bpsc.2026.04.014"
-            }
-        ]
-    },
-    {
-        "when": "2025",
-        "title": "Dynamic reconfiguration of brain coactivation states associated with active and lecture-based learning of university physics",
-        "detail": "Smith, D. D., et al.",
-        "note": "npj Science of Learning, 10, 55",
-        "links": [
-            {
-                "text": "doi:10.1038/s41539-025-00348-9",
-                "url": "https://doi.org/10.1038/s41539-025-00348-9"
-            }
-        ]
-    },
-    {
-        "when": "2025",
-        "title": "NeuroCAPs: A Python Package for Performing Co-Activation Patterns Analyses on Resting-State and Task-Based fMRI Data",
-        "detail": "Smith, D.",
-        "note": "Journal of Open Source Software, 10(112), 8196",
-        "links": [
-            {
-                "text": "doi:10.21105/joss.08196",
-                "url": "https://doi.org/10.21105/joss.08196"
             }
         ]
     },
@@ -48,10 +24,38 @@
         ]
     },
     {
+        "when": "2025",
+        "title": "Dynamic reconfiguration of brain coactivation states associated with active and lecture-based learning of university physics",
+        "detail": "Smith, D. D., et al.",
+        "note": "npj Science of Learning, 10, 55",
+        "links": [
+            {
+                "text": "doi:10.1038/s41539-025-00348-9",
+                "url": "https://doi.org/10.1038/s41539-025-00348-9"
+            },
+            {
+                "text": "Free full text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12357887/"
+            }
+        ]
+    },
+    {
+        "when": "2025",
+        "title": "NeuroCAPs: A Python Package for Performing Co-Activation Patterns Analyses on Resting-State and Task-Based fMRI Data",
+        "detail": "Smith, D.",
+        "note": "Journal of Open Source Software, 10(112), 8196",
+        "links": [
+            {
+                "text": "doi:10.21105/joss.08196",
+                "url": "https://doi.org/10.21105/joss.08196"
+            }
+        ]
+    },
+    {
         "when": "2023",
         "title": "Task-based attentional and default mode connectivity associated with science and math anxiety profiles among university physics students",
         "detail": "Smith, D. D., et al.",
-        "note": "Trends in Neuroscience and Education",
+        "note": "Trends in Neuroscience and Education, 32, 100204",
         "links": [
             {
                 "text": "doi:10.1016/j.tine.2023.100204",
@@ -60,10 +64,10 @@
         ]
     },
     {
-        "when": "2022",
+        "when": "2023",
         "title": "Neural systems underlying RDoC social constructs: An activation likelihood estimation meta-analysis",
-        "detail": "Lobo, R. P., Bottenhorn, K. L., Riedel, M. C., Toma, A. I., Hare, M. M., Smith, D. D., et al.",
-        "note": "Neuroscience & Biobehavioral Reviews",
+        "detail": "Pintos Lobo, R., Bottenhorn, K. L., Riedel, M. C., Toma, A. I., Hare, M. M., Smith, D. D., et al.",
+        "note": "Neuroscience & Biobehavioral Reviews, 144, 104971 (online in 2022)",
         "links": [
             {
                 "text": "doi:10.1016/j.neubiorev.2022.104971",

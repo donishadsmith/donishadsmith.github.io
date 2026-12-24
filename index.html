@@ -3,8 +3,15 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Donisha D. Smith</title>
-        <meta name="description" content="Research software engineer and cognitive neuroscientist. Open-source software, publications, and cool stuff.">
+        <title>Donisha Smith</title>
+        <meta name="description" content="Donisha Smith, research software engineer and cognitive neuroscientist at Johns Hopkins. Creator of NeuroCAPs, an open-source Python package for fMRI brain-state analysis.">
+        <link rel="canonical" href="https://donishadsmith.github.io/">
+        <meta property="og:title" content="Donisha Smith, research software engineer">
+        <meta property="og:description" content="I created NeuroCAPs, an open-source Python package for fMRI brain-state analysis. I also build Engram, a multi-system emulator in Rust.">
+        <meta property="og:url" content="https://donishadsmith.github.io/">
+        <meta property="og:image" content="https://donishadsmith.github.io/assets/pic.jpg">
+        <meta property="og:image:alt" content="Donisha Smith">
+        <meta property="og:type" content="website">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -18,12 +25,42 @@
                 --line: #4D4D4D;
             }
 
-            html {
-                scroll-padding-top: 100px;
+            .brain_pics {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                margin-bottom: 16px;
             }
 
-            section {
-                scroll-margin-top: 24px;
+            .brain_pics canvas {
+                width: 208px;
+                min-width: 0;
+                height: auto;
+            }
+
+            #brain_0 {
+                filter: brightness(80%);
+            }
+
+            #brain_2 {
+                image-rendering: pixelated;
+            }
+
+            html {
+                scroll-padding-top: 76px;
+            }
+
+            section, .item, .entry {
+                scroll-margin-top: 12px;
+            }
+
+            :focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 4px;
+            }
+
+            .button:focus-visible {
+                outline-color: var(--bright);
             }
 
             .menu_bar {
@@ -67,7 +104,12 @@
                 padding: 6px 12px;
                 cursor: pointer;
                 display: flex;
+                align-items: center;
                 gap: 10px;
+            }
+
+            .theme_toggle.to_dark {
+                display: none;
             }
 
             .theme_toggle:hover {
@@ -76,16 +118,22 @@
             }
 
             #goofs_and_gaffs {
-                background: transparent;
+                background: var(--bg);
                 color: var(--bright);
                 border: none;
                 border-radius: 6px;
                 padding: 20px 28px;
-                font-size: 18px;
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+            html:has(#goofs_and_gaffs:popover-open) {
+                cursor: pointer;
             }
 
             #goofs_and_gaffs::backdrop {
-                background: rgba(0, 0, 0, 1.0); /* commit to the goofs and gaffs :) when system preferences are dark */
+                background: var(--bg);
+                cursor: pointer;
             }
 
             * {
@@ -94,6 +142,7 @@
 
             body {
                 margin: 0;
+                overflow-wrap: anywhere;
                 background-color: var(--bg);
                 color: var(--text);
                 font-family: 'JetBrains Mono', monospace;
@@ -166,6 +215,8 @@
             }
 
             .role {
+                max-width: none;
+                text-wrap: balance;
                 font-size: 14px;
                 color: var(--dim);
             }
@@ -178,11 +229,19 @@
                 margin-top: 8px;
             }
 
+            .profiles {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 12px;
+                max-width: 100%;
+            }
+
             .icons {
                 display: inline-flex;
             }
 
-            .icons img, .theme_toggle img {
+            .icons img, .theme_toggle img, .tldr img {
                 display: block;
                 filter: invert(1);
             }
@@ -199,6 +258,35 @@
                 border-radius: 6px;
                 text-decoration: none;
                 white-space: nowrap;
+            }
+
+            .downloads {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                gap: 12px;
+                align-items: center;
+                width: min(100%, 276px);
+            }
+
+            .downloads .button {
+                text-align: center;
+            }
+
+            .tldr {
+                display: grid;
+                justify-items: center;
+                gap: 1px;
+                width: clamp(44px, 14vw, 56px);
+                font-size: 13px;
+                line-height: 1.1;
+                color: var(--text);
+                user-select: none;
+            }
+
+            .button .resume {
+                color: var(--bright);
+                background: transparent;
+                box-shadow: inset 0 0 0 1px var(--dim);
             }
 
             .button:hover {
@@ -345,6 +433,74 @@
                 max-width: 576px;
             }
 
+            .links a, .menu_bar nav a {
+                max-width: 100%;
+            }
+
+            .fallback:not(:only-child) {
+                display: none;
+            }
+
+            .fallback {
+                font-size: 14px;
+                color: var(--dim);
+            }
+
+            @media (max-width: 880px) {
+                html {
+                    scroll-padding-top: 4px;
+                }
+
+                .menu_bar {
+                    position: static;
+                    margin-bottom: 20px;
+                }
+
+                .menu_bar nav {
+                    gap: 2px 18px;
+                }
+
+                .page {
+                    padding: 16px 18px 48px;
+                }
+
+                .intro, .cool {
+                    gap: 24px;
+                }
+
+                .col, .footer {
+                    margin-top: 44px;
+                }
+
+                .col, .cool {
+                    padding-top: 28px;
+                }
+
+                .intro {
+                    padding-bottom: 36px;
+                }
+            }
+
+            @media (max-width: 420px) {
+                .downloads {
+                    gap: 8px;
+                }
+
+                .downloads .button {
+                    padding: 10px 6px;
+                }
+            }
+
+            @media (max-width: 265px) {
+                .downloads {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .tldr {
+                    display: none;
+                }
+            }
+
             @media (prefers-color-scheme: light) {
                 :root {
                     color-scheme: light;
@@ -355,23 +511,40 @@
                     --line: #CCCCCC;
                 }
 
-                .theme_toggle,
-                #goofs_and_gaffs {
+                .theme_toggle.to_light {
                     display: none;
                 }
 
-                .icons img {
+                .theme_toggle.to_dark {
+                    display: flex;
+                }
+
+                .icons img, .theme_toggle img, .tldr img {
                     filter: none;
                 }
+
+                /* light mode is where grayscale lighting effects go to die */
+                #brain_1 {
+                    filter: brightness(60%);
+                }
             }
-            
+
         </style>
+        <noscript><style>.brain_pics { display: none; }</style></noscript>
     </head>
     <body>
         <div class="page">
 
+            <div class="brain_pics" id="brains" role="img">
+                <canvas id="brain_0" width="640" height="480"></canvas>
+
+                <canvas id="brain_1" width="640" height="480"></canvas>
+
+                <canvas id="brain_2" width="80" height="60"></canvas>
+            </div>
+
             <div class="menu_bar">
-                <nav>
+                <nav aria-label="Sections">
                     <a href="#cool">Cool Stuff</a>
                     <a href="#software">Software</a>
                     <a href="#publications">Publications</a>
@@ -381,107 +554,144 @@
                 </nav>
 
                 <!-- always commit to the bit -->
-                <button class="theme_toggle" popovertarget="goofs_and_gaffs">
-                    <img src="assets/sun.svg" width="16" height="16">
+                <button class="theme_toggle to_light" popovertarget="goofs_and_gaffs">
+                    <img src="assets/sun.svg" width="16" height="16" alt="">
                     Light mode
+                </button>
+
+                <button class="theme_toggle to_dark" popovertarget="goofs_and_gaffs">
+                    <img src="assets/moon.svg" width="16" height="16" alt="">
+                    Dark mode
                 </button>
             </div>
 
-            <div id="goofs_and_gaffs" popover>No. :)</div>
+            <div id="goofs_and_gaffs" popover="auto" onclick="this.hidePopover()">No. :)</div>
 
             <header class="intro">
                 <div class="intro_left">
-                    <h1>Donisha D. Smith</h1>
+                    <h1>Donisha Smith</h1>
 
-                    <p class="role">Postdoctoral Researcher, Johns Hopkins School of Medicine · PhD, Cognitive Neuroscience</p>
+                    <p class="role">Postdoctoral Research Fellow, Johns Hopkins University School of Medicine</p>
 
                     <p>
-                        Research software engineer and cognitive neuroscientist building Python and R packages
-                        for scientific data, automated imaging workflows, and Rust software.
+                        I'm a research software engineer and cognitive neuroscientist. I created and maintain
+                        <a href="https://github.com/donishadsmith/neurocaps" target="_blank" rel="noopener">NeuroCAPs</a>,
+                        an open-source Python package for fMRI brain-state analysis. I published the
+                        <a href="https://doi.org/10.21105/joss.08196" target="_blank" rel="noopener">software paper</a>
+                        in the <em>Journal of Open Source Software</em>.
+                        For fun, I'm building <a href="#engram">Engram</a>, a multi-system emulator in Rust.
                     </p>
 
                     <div class="link_row">
-                        <a class="button" href="data/Smith-CV.pdf" download>Download CV</a>
+                        <div class="downloads">
+                            <a class="button" href="data/Smith-CV.pdf" download="Donisha-Smith-CV.pdf"
+                               aria-label="CV, download two-page PDF">CV</a>
+                            <span class="tldr" aria-hidden="true">
+                                TL;DR
+                                <img src="assets/arrow-right.svg" width="20" height="20" alt="">
+                            </span>
+                            <a class="button resume" href="data/Smith-Resume.pdf" download="Donisha-Smith-Resume.pdf"
+                               aria-label="Resume, download one-page PDF">Resume</a>
+                        </div>
 
-                        <a class="icons" href="https://github.com/donishadsmith" aria-label="GitHub">
-                            <img src="assets/github-square.svg" width="28" height="32" alt="">
-                        </a>
+                        <div class="profiles">
+                            <a class="icons" href="https://github.com/donishadsmith" aria-label="GitHub">
+                                <img src="assets/github-square.svg" width="28" height="32" alt="">
+                            </a>
+                            <a href="https://www.linkedin.com/in/donishadsmith/" target="_blank" rel="noopener">LinkedIn</a>
+                        </div>
                     </div>
                 </div>
 
-                <img class="portrait" src="assets/pic.jpg" width="1024" height="770" alt="Donisha D. Smith">
+                <img class="portrait" src="assets/pic.jpg" width="1024" height="770" alt="Donisha Smith">
             </header>
 
             <section class="cool" id="cool">
                 <h2>Cool Stuff I Made</h2>
 
-                <div class="item">
+                <div class="item" id="whereami">
                     <h3>WhereAmI Brain Lookup</h3>
 
                     <p>
-                        A web app I made that tells you which brain region a coordinate lands in (kept alive by Oracle Cloud's
-                        surprisingly generous "Always Free" VM and a sprinkle of systemd).
+                        Give it a set of brain coordinates and it'll show you where they land, with atlas labels,
+                        slices, and a 3D view. It's kept alive by Oracle Cloud's surprisingly generous
+                        "Always Free" VM and a sprinkle of systemd.
                     </p>
 
                     <p class="flow">Client -&gt; Cloudflare -&gt; Caddy -&gt; Uvicorn/FastAPI -&gt; Podman (AFNI)</p>
 
-                    <a class="button" href="https://whereami-brain-lookup.com/" target="_blank" rel="noopener">Try it</a>
+                    <a class="button" href="https://whereami-brain-lookup.com/" target="_blank" rel="noopener" aria-label="Try it (WhereAmI Brain Lookup)">Try it</a>
                 </div>
 
-                <div class="item">
+                <div class="item" id="music">
                     <h3>Your Brain on Music</h3>
 
                     <p>
-                        I built the fMRI pipeline behind the brain movies screened at
+                        I built the fMRI pipeline behind the brain movies shown at
                         <a href="https://www.postclassical.com/concerts/2026-2027/your-brain-on-music-sound-science-and-soul/"
                         target="_blank" rel="noopener"><em>Your Brain on Music: Sound, Science, and Soul</em></a>,
-                        a Johns Hopkins and PostClassical Ensemble concert in Washington, DC (November 2026).
-                        The originals showed two ensemble members' brains at rest and while listening to music in the scanner.
-                        The clip below was made with the movie module in my <a href="https://github.com/donishadsmith/bidsaid" target="_blank" rel="noopener">BIDS-Aid</a> package.
+                        a Johns Hopkins and PostClassical Ensemble concert in Washington, DC, in November 2026.
+                        I worked with Dr. Daniel Weinberger to refine the movies, which showed two musicians' brain
+                        activity at rest and while listening to music in the scanner. I made the demo below with the movie module
+                        in <a href="https://github.com/donishadsmith/bidsaid" target="_blank" rel="noopener">BIDS-Aid</a>.
                     </p>
 
                     <div class="clips">
                         <figure>
-                            <video src="assets/surface_movie.mp4" autoplay loop muted playsinline></video>
-                            <figcaption>Cortical surface movie of random noise because HIPAA, consent, and ethics (the originals showed names).</figcaption>
+                            <video src="assets/surface_movie.mp4" width="1640" height="760" autoplay controls loop muted playsinline
+                                   preload="metadata" aria-label="Synthetic values changing across the cortical surface"></video>
+                            <figcaption>I swapped in random noise for this demo to keep the musicians' scans private.</figcaption>
                         </figure>
                     </div>
                 </div>
 
-                <div class="item">
-                    <h3>Engram (GB/GBC/GBA emulator)</h3>
+                <div class="item" id="engram">
+                    <h3>Engram (multi-system emulator)</h3>
 
                     <p>
-                        Some videos running on
-                        <a href="https://github.com/donishadsmith/Engram" target="_blank" rel="noopener">Engram</a>,
-                        my emulator, which I'm currently extending to PS1 (WIP). It's written in Rust because
-                        I know Rust and I refuse to debug an emulator and dangling pointers at the same time.
+                        <a href="https://github.com/donishadsmith/Engram" target="_blank" rel="noopener">Engram</a>
+                        runs Game Boy, Game Boy Color, and Game Boy Advance games. I'm working on PS1 support.
+                        It's written in Rust because I know Rust and I refuse to debug an emulator and dangling
+                        pointers at the same time.
                     </p>
 
                     <div class="clips">
                         <figure>
-                            <video src="assets/engram_rewind.mp4" autoplay loop muted playsinline></video>
+                            <video src="assets/engram_rewind.mp4" width="1152" height="720" autoplay controls loop muted playsinline
+                                   preload="metadata" aria-label="Rewinding gameplay with the sprite debugger open"></video>
                             <figcaption>Rewind and the live sprite debugger.</figcaption>
                         </figure>
 
                         <figure>
-                            <video src="assets/engram_lua.mp4" autoplay loop muted playsinline></video>
-                            <figcaption>Lua scripting to force a wild encounter of Celebi (only available in Japan through an event).</figcaption>
+                            <video src="assets/engram_lua.mp4" width="1152" height="720" autoplay controls loop muted playsinline
+                                   preload="metadata" aria-label="Scripting an encounter with Lua in Engram"></video>
+                            <figcaption>Using Lua to make a wild Celebi appear.</figcaption>
                         </figure>
                     </div>
+
+                    <p class="note">
+                        <strong>Fun fact</strong><br>
+                        I learned about triangle rasterization while implementing the PS1 GPU in Engram.
+                        That's how I drew the <a href="#brains">three brains up top</a> in JavaScript.
+                        You can literally <a href="rasterize.js" target="_blank" rel="noopener">check the page source</a>.
+                    </p>
                 </div>
             </section>
 
             <section class="col" id="software">
                 <h2>Software</h2>
 
-                <div class="list" id="software_list"></div>
+                <div class="list" id="software_list">
+                    <p class="fallback"><a href="https://github.com/donishadsmith">Browse my projects on GitHub</a></p>
+                </div>
             </section>
 
             <section class="col" id="publications">
                 <h2>Publications</h2>
 
-                <div class="list" id="publications_list"></div>
+                <div class="list" id="publications_list">
+                    <p class="fallback"><a href="data/Smith-CV.pdf">Read the publication list in my CV</a></p>
+                </div>
 
                 <a href="https://scholar.google.com/citations?user=RtHtvWUAAAAJ" target="_blank" rel="noopener">Full list on Google Scholar</a>
             </section>
@@ -489,7 +699,9 @@
             <section class="col" id="presentations">
                 <h2>Presentations</h2>
 
-                <div class="list" id="presentations_list"></div>
+                <div class="list" id="presentations_list">
+                    <p class="fallback"><a href="data/Smith-CV.pdf">See presentations in my CV</a></p>
+                </div>
             </section>
 
             <section class="col" id="background">
@@ -501,41 +713,42 @@
 
                         <div class="list">
                             <article class="entry">
-                                <div class="when">Oct 2025-Current</div>
+                                <div class="when">Oct 2025 to present</div>
 
-                                <h4 class="title">Postdoctoral Researcher</h4>
+                                <h4 class="title">Postdoctoral Research Fellow</h4>
 
                                 <p class="detail">Johns Hopkins University School of Medicine</p>
 
                                 <p class="note">
-                                    I build containerized fMRI analysis pipelines that process terabytes of data on HPC clusters and create no-install
-                                    apps to allow lab staff independently generate experiment timing files, extract clinical scores from PDFs, and merge
-                                    research datasets. Additionally, I also built and deployed <a href="https://whereami-brain-lookup.com/" target="_blank"
-                                    rel="noopener">WhereAmI Brain Lookup</a> on Oracle Cloud to identify brain regions from coordinates.
+                                    I automated the processing of terabytes of fMRI scans for two drug studies.
+                                    I also packaged <a href="https://github.com/donishadsmith/NeuroPipelines"
+                                    target="_blank" rel="noopener">13 lab tools</a> into a Windows app. Colleagues can generate
+                                    task timing files, extract scores from PDFs, and merge datasets without installing Python.
                                 </p>
                             </article>
 
                             <article class="entry">
-                                <div class="when">Aug 2019-Aug 2025</div>
+                                <div class="when">Aug 2019 to Aug 2025</div>
 
-                                <h4 class="title">Graduate Researcher</h4>
+                                <h4 class="title">Graduate Assistant, Cognitive Neuroscience</h4>
 
                                 <p class="detail">Florida International University</p>
 
                                 <p class="note">
-                                    I developed and published a k-means clustering pipeline that measures changes in brain activity states
-                                    across repeated fMRI scans of students learning physics.
+                                    I analyzed fMRI scans from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12357887/"
+                                    target="_blank" rel="noopener">90 university physics students</a> before and after a semester of instruction.
+                                    We identified seven recurring brain states and compared how students moved between them.
                                 </p>
                             </article>
 
                             <article class="entry">
-                                <div class="when">Jan-Jul 2019</div>
+                                <div class="when">Jan to July 2019</div>
 
                                 <h4 class="title">Medical Laboratory Scientist I</h4>
 
                                 <p class="detail">Florida Department of Health</p>
 
-                                <p class="note">Confirmatory HIV and syphilis diagnostic testing for public health surveillance programs.</p>
+                                <p class="note">I ran confirmatory HIV and syphilis tests for public health surveillance.</p>
                             </article>
                         </div>
                     </div>
@@ -555,29 +768,31 @@
                             <article class="entry">
                                 <div class="when">Aug 2022</div>
 
-                                <h4 class="title">MS, earned en route</h4>
+                                <h4 class="title">MS, Cognitive Neuroscience</h4>
 
                                 <p class="detail">Florida International University</p>
                             </article>
 
                             <article class="entry">
-                                <div class="when">Apr 2018</div>
+                                <div class="when">2018</div>
 
                                 <h4 class="title">BS, Biological Sciences, cum laude</h4>
 
                                 <p class="detail">Florida International University</p>
 
-                                <p class="note">Honors College; QBIC (quantitative biology) track</p>
+                                <p class="note">Honors College, QBIC quantitative biology track, minor in chemistry</p>
                             </article>
                         </div>
                     </div>
-                </div> 
-     
+                </div>
+
                 <div class="pair">
                     <div class="hon">
                         <h3 class="subhead">Fellowships and Honors</h3>
 
-                        <div class="list" id="honors_list"></div>
+                        <div class="list" id="honors_list">
+                            <p class="fallback"><a href="data/Smith-CV.pdf">See honors in my CV</a></p>
+                        </div>
                     </div>
 
                     <div class="tools">
@@ -587,19 +802,19 @@
                             <article class="entry">
                                 <h4 class="title">Languages</h4>
 
-                                <p class="detail">Python, R, Rust (proficient); Bash (working knowledge); Lua, ARM/Thumb assembly, JavaScript, HTML/CSS (familiar)</p>
+                                <p class="detail">I work mainly in Python, Rust, and R. I also use Bash, Lua, ARM/Thumb assembly, JavaScript, HTML, and CSS.</p>
                             </article>
 
                             <article class="entry">
                                 <h4 class="title">Software &amp; computing</h4>
 
-                                <p class="detail">Git, GitHub Actions, SLURM, Docker, Apptainer, Podman, FastAPI, Streamlit</p>
+                                <p class="detail">Git, GitHub Actions, pytest, Linux, Slurm, Docker, Apptainer, Podman, FastAPI, Streamlit, PyO3</p>
                             </article>
 
                             <article class="entry">
                                 <h4 class="title">Methods &amp; tools</h4>
 
-                                <p class="detail">Machine learning, mixed-effects modeling; Nilearn, fMRIPrep, AFNI, FSL. </p>
+                                <p class="detail">Machine learning, mixed-effects modeling, Nilearn, fMRIPrep, AFNI, FSL</p>
                             </article>
                         </div>
                     </div>
@@ -615,7 +830,7 @@
                 <div class="link_row">
                     <a href="https://github.com/donishadsmith" target="_blank" rel="noopener">GitHub</a>
 
-                    <a href="https://www.linkedin.com/in/donisha-smith-98117b169" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://www.linkedin.com/in/donishadsmith/" target="_blank" rel="noopener">LinkedIn</a>
 
                     <a href="https://scholar.google.com/citations?user=RtHtvWUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
 
@@ -624,9 +839,14 @@
             </section>
 
             <footer class="footer">
-                <span>&#x00A9 2026 Donisha D. Smith</span>
+                <span>&#x00A9 2026 Donisha Smith</span>
 
                 <span>Powered by suffering through raw HTML, CSS, and JavaScript</span>
+
+                <span>
+                    <a href="https://github.com/donishadsmith/donishadsmith.github.io" target="_blank" rel="noopener">Source Code</a>
+                </span>
+
             </footer>
         </div>
 
@@ -645,5 +865,7 @@
         </template>
 
         <script src="fetch.js"></script>
+        <script src="rasterize.js"></script>
+        <script src="goof_and_gaffs.js"></script>
     </body>
 </html>

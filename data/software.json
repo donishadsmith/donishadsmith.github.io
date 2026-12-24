@@ -2,8 +2,8 @@
     {
         "when": "Python",
         "title": "NeuroCAPs",
-        "detail": "A Python package for identifying recurring brain activity patterns in fMRI data, combining parallel time-series extraction, k-means clustering, and motion quality control.",
-        "note": "Published in JOSS and on PyPI; 94% test coverage across Linux, macOS, and Windows.",
+        "detail": "NeuroCAPs is a Python package for co-activation pattern analysis of resting-state and task-based fMRI data. It uses k-means clustering to identify recurring brain states. You can measure how long each state lasts, how often it recurs, and which state tends to follow it.",
+        "note": "Other research groups have used NeuroCAPs in studies of autism and obsessive-compulsive disorder.",
         "links": [
             {
                 "text": "GitHub",
@@ -14,16 +14,32 @@
                 "url": "https://neurocaps.readthedocs.io/"
             },
             {
-                "text": "Paper",
+                "text": "PyPI",
+                "url": "https://pypi.org/project/neurocaps/"
+            },
+            {
+                "text": "JOSS paper",
                 "url": "https://doi.org/10.21105/joss.08196"
+            },
+            {
+                "text": "Test coverage",
+                "url": "https://codecov.io/github/donishadsmith/neurocaps"
+            },
+            {
+                "text": "Autism study",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647907/"
+            },
+            {
+                "text": "OCD study",
+                "url": "https://doi.org/10.1016/j.neuroimage.2026.122128"
             }
         ]
     },
     {
         "when": "Python, Rust",
         "title": "BIDS-Aid",
-        "detail": "A Python toolkit for getting fMRI studies analysis-ready: it builds BIDS datasets without the original DICOM files, extracts task timing from Presentation and E-Prime logs, and audits data quality.",
-        "note": "Also renders cortical-surface movies. Rust extension for multithreaded compression; wheels for x86-64 and ARM.",
+        "detail": "BIDS-Aid turns folders of brain scans into organized BIDS datasets even when the original DICOM files are missing. It reconstructs metadata from NIfTI headers and scan protocols and extracts task timing from E-Prime and Presentation logs.",
+        "note": "I added a Rust extension for parallel compression and a movie module for visualizing activity on the cortical surface.",
         "links": [
             {
                 "text": "GitHub",
@@ -36,10 +52,10 @@
         ]
     },
     {
-        "when": "Rust, Lua, Arm/Thumb Assembly",
+        "when": "Rust, Lua, ARM/Thumb assembly",
         "title": "Engram",
-        "detail": "A Game Boy, Game Boy Color, and Game Boy Advance emulator with compressed save states, snapshot-based rewind, 0.25x-10x speed control, and screenshot, GIF, and video capture.",
-        "note": "Includes GBA audio and video debuggers and a Lua editor for scripted input, live memory edits, breakpoints, and watchpoints. Verified with my own ARM test ROMs; releases for Linux, Windows, and macOS.",
+        "detail": "Engram is a multi-system emulator I wrote in Rust. You can rewind up to 15 minutes of gameplay, inspect graphics and sound in the GBA debuggers, and use Lua to set breakpoints or step through instructions.",
+        "note": "I wrote ARM and Thumb test ROMs and automated builds for x86-64 and ARM64 on Linux, macOS, and Windows.",
         "links": [
             {
                 "text": "GitHub",
@@ -50,8 +66,8 @@
     {
         "when": "Python, Bash, JavaScript, HTML/CSS",
         "title": "NeuroPipelines",
-        "detail": "Containerized fMRI pipelines for high-performance computing: brain activation (GLM), task-dependent connectivity (gPPI), group analyses, and automated HTML reports.",
-        "note": "Also contains a Streamlit app hub for BIDS conversion, timing files, clinical score extraction from PDFs, dataset merging, and more, packaged as a no-install Windows executable, plus the server code behind WhereAmI Brain Lookup.",
+        "detail": "These pipelines run fMRI analyses on a cluster, from preparing files and estimating brain activation and connectivity to producing group results and HTML reports.",
+        "note": "I also keep the Streamlit app I built for the lab and the FastAPI code behind WhereAmI Brain Lookup here.",
         "links": [
             {
                 "text": "GitHub",
@@ -66,7 +82,7 @@
     {
         "when": "R",
         "title": "vswift",
-        "detail": "An R package for comparing classification models through a common interface, with stratified sampling, parallel cross-validation, and nested cross-validation for regularized regression.",
+        "detail": "I built a common R interface for comparing 13 classification models on the same data splits. It supports stratified sampling, parallel cross-validation, and nested tuning for regularized regression.",
         "note": "",
         "links": [
             {
