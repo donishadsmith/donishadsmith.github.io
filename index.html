@@ -15,6 +15,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
         <style>
             :root {
                 color-scheme: dark;
@@ -108,7 +109,7 @@
                 display: none;
             }
 
-            .theme_toggle:hover {
+            .theme_toggle:hover, #real_toggle:hover {
                 color: var(--bright);
                 border-color: var(--bright);
             }
@@ -497,33 +498,49 @@
                 }
             }
 
-            @media (prefers-color-scheme: light) {
-                :root {
-                    color-scheme: light;
-                    --bg: #FFFFFF;
-                    --text: #2B2B2B;
-                    --bright: #000000;
-                    --dim: #545454;
-                    --line: #CCCCCC;
-                }
-
-                .theme_toggle.to_light {
-                    display: none;
-                }
-
-                .theme_toggle.to_dark {
-                    display: flex;
-                }
-
-                .icons img, .theme_toggle img, .tldr img {
-                    filter: none;
-                }
-
-                #brain_1 {
-                    filter: invert(1) brightness(0.7);
-                }
+            #real_toggle {
+                display: block;
+                margin: 16px auto 0;
+                padding: 6px 12px;
+                font: 14px 'JetBrains Mono', monospace;
+                color: var(--bright);
+                background: var(--bg);
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                opacity: 0;
+                cursor: pointer;
             }
 
+            #real_toggle:focus-visible {
+                opacity: 1 !important;
+            }
+        </style>
+
+        <style id="light_theme" media="(prefers-color-scheme: light)">
+            :root {
+                color-scheme: light;
+                --bg: #FFFFFF;
+                --text: #2B2B2B;
+                --bright: #000000;
+                --dim: #545454;
+                --line: #CCCCCC;
+            }
+
+            .theme_toggle.to_light {
+                display: none;
+            }
+
+            .theme_toggle.to_dark {
+                display: flex;
+            }
+
+            .icons img, .theme_toggle img, .tldr img {
+                filter: none;
+            }
+
+            #brain_1 {
+                filter: invert(1) brightness(0.7);
+            }
         </style>
         <noscript><style>.brain_pics { display: none; }</style></noscript>
     </head>
@@ -560,7 +577,13 @@
                 </button>
             </div>
 
-            <div id="goofs_and_gaffs" popover="auto" onclick="this.hidePopover()">No. :)</div>
+            <div id="goofs_and_gaffs" popover="auto" onclick="this.hidePopover()">
+                <p>No. :)</p>
+
+                <button id="real_toggle" type="button" disabled="" popovertarget="goofs_and_gaffs" popovertargetaction="hide">
+                    Fine. This is the real toggle. :/
+                </button>
+            </div>
 
             <header class="intro">
                 <div class="intro_left">
@@ -867,5 +890,6 @@
         <script src="fetch.js"></script>
         <script src="rasterize.js"></script>
         <script src="goof_and_gaffs.js"></script>
+        <script src="theme.js"></script>
     </body>
 </html>
