@@ -38,10 +38,6 @@
                 height: auto;
             }
 
-            #brain_0 {
-                filter: brightness(80%);
-            }
-
             #brain_2 {
                 image-rendering: pixelated;
             }
@@ -523,9 +519,8 @@
                     filter: none;
                 }
 
-                /* light mode is where grayscale lighting effects go to die */
                 #brain_1 {
-                    filter: brightness(60%);
+                    filter: invert(1) brightness(0.7);
                 }
             }
 
