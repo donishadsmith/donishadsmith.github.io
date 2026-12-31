@@ -200,7 +200,7 @@ function render(ctx, vertices, faces, center, mode) {
 
         let row_0 = edge_cross(vertex_1, vertex_2, point);
         let row_1 = edge_cross(vertex_2, vertex_0, point);
-        let row_2 = edge_cross(vertex_0, vertex_1, point);
+        let row_2 = area - row_0 - row_1;
 
         for (let row = min_y; row < max_y + 1; row++) {
             let [weight_0, weight_1, weight_2] = [row_0, row_1, row_2];
