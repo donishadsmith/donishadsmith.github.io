@@ -450,12 +450,7 @@
             }
 
             @media (max-width: 880px) {
-                html {
-                    scroll-padding-top: 4px;
-                }
-
                 .menu_bar {
-                    position: static;
                     margin-bottom: 20px;
                 }
 
@@ -606,7 +601,7 @@
                 </button>
             </dialog>
 
-            <header class="intro">
+            <header class="intro" id="intro">
                 <div class="intro_left">
                     <h1>Donisha Smith</h1>
 
@@ -907,6 +902,13 @@
             </article>
         </template>
 
+        <script>
+            const menu = document.querySelector(".menu_bar");
+
+            new ResizeObserver(() => {
+                document.documentElement.style.scrollPaddingTop = (menu.offsetHeight + 16) + "px";
+            }).observe(menu);
+        </script>
         <script src="fetch.js"></script>
         <script src="rasterize.js"></script>
         <script src="goofs_and_gaffs.js"></script>
