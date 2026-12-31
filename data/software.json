@@ -2,7 +2,7 @@
     {
         "when": "Python",
         "title": "NeuroCAPs",
-        "detail": "NeuroCAPs is a Python package for co-activation pattern analysis of resting-state and task-based fMRI data. It uses k-means clustering to identify recurring brain states. You can measure how long each state lasts, how often it recurs, and which state tends to follow it.",
+        "detail": "A Python package for co-activation pattern analysis of resting-state and task-based fMRI data. It uses k-means clustering to identify recurring brain states. You can measure how long each state lasts, how often it recurs, and which state tends to follow it.",
         "note": "Other research groups have used NeuroCAPs in studies of autism and obsessive-compulsive disorder.",
         "links": [
             {
@@ -38,7 +38,7 @@
     {
         "when": "Python, Rust",
         "title": "BIDS-Aid",
-        "detail": "BIDS-Aid turns folders of brain scans into organized BIDS datasets even when the original DICOM files are missing. It reconstructs metadata from NIfTI headers and scan protocols and extracts task timing from E-Prime and Presentation logs.",
+        "detail": "A Python package that turns folders of brain scans into organized BIDS datasets even when the original DICOM files are missing. It also reconstructs metadata from NIfTI headers and scan protocols and extracts task timing from E-Prime and Presentation logs.",
         "note": "I added a Rust extension for parallel compression and a movie module for visualizing activity on the cortical surface.",
         "links": [
             {
@@ -54,7 +54,7 @@
     {
         "when": "Rust, Lua, ARM/Thumb assembly",
         "title": "Engram",
-        "detail": "Engram is a multi-system emulator I wrote in Rust. You can rewind up to 15 minutes of gameplay, inspect graphics and sound in the GBA debuggers, and use Lua to set breakpoints or step through instructions.",
+        "detail": "A multi-system emulator in Rust that can rewind up to 15 minutes of gameplay, inspect graphics and sound in the GBA debuggers, and use Lua to set breakpoints or step through instructions.",
         "note": "I wrote ARM and Thumb test ROMs and automated builds for x86-64 and ARM64 on Linux, macOS, and Windows.",
         "links": [
             {

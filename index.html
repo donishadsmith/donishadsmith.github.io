@@ -91,7 +91,7 @@
                 color: var(--bright);
             }
 
-            .theme_toggle {
+            .theme_toggle, #play, #pause {
                 font: inherit;
                 font-size: 14px;
                 color: var(--dim);
@@ -105,11 +105,11 @@
                 gap: 10px;
             }
 
-            .theme_toggle.to_dark {
+            .theme_toggle.to_dark, #play[hidden], #pause[hidden] {
                 display: none;
             }
 
-            .theme_toggle:hover, #real_toggle:hover {
+            .theme_toggle:hover, #real_toggle:hover, #play:hover, #pause:hover {
                 color: var(--bright);
                 border-color: var(--bright);
             }
@@ -248,7 +248,7 @@
                 display: inline-flex;
             }
 
-            .icons img, .theme_toggle img, .tldr img {
+            .icons img, .theme_toggle img, .tldr img, #play img, #pause img {
                 display: block;
                 filter: invert(1);
             }
@@ -589,6 +589,16 @@
                     <img src="assets/moon.svg" width="16" height="16" alt="">
                     Dark mode
                 </button>
+
+                <button id="play" type="button" aria-haspopup="dialog">
+                    <img src="assets/play.svg" width="16" height="16" alt="">
+                    Play Videos
+                </button>
+
+                <button id="pause" type="button" aria-haspopup="dialog">
+                    <img src="assets/pause.svg" width="16" height="16" alt="">
+                    Pause Videos
+                </button>
             </div>
 
             <dialog id="goofs_and_gaffs" aria-label="Theme" onclick="this.close()">
@@ -644,12 +654,14 @@
                     <h3>WhereAmI Brain Lookup</h3>
 
                     <p>
-                        Give it a set of brain coordinates and it'll show you where they land, with atlas labels,
-                        slices, and a 3D view. It's kept alive by Oracle Cloud's surprisingly generous
-                        "Always Free" VM and a sprinkle of systemd.
+                        This is a web app that takes an brain coordinates and shows where they land in MNI space, with atlas labels,
+                        a 3D view, and figures. Pediatric MNI coordinates are transformed into adult MNI space using an ANTs-derived shift map and
+                        Talairach coordinates are also converted to adult MNI space, the reference space shared by both atlases used for the app.
+                        Also, the app is kept alive by Oracle Cloud's surprisingly generous "Always Free" VM and a sprinkle of systemd.
                     </p>
-
-                    <p class="flow">Client -&gt; Cloudflare -&gt; Caddy -&gt; Uvicorn/FastAPI -&gt; Podman (AFNI)</p>
+                    
+                    The stack is:
+                    <p class="flow">Client &gt; Cloudflare &gt; Caddy &gt; Uvicorn/FastAPI &gt; Podman (AFNI)</p>
 
                     <a class="button" href="https://whereami-brain-lookup.com/" target="_blank" rel="noopener" aria-label="Try it (WhereAmI Brain Lookup)">Try it</a>
                 </div>
@@ -671,7 +683,7 @@
                         <figure>
                             <video src="assets/surface_movie.mp4" width="1640" height="760" autoplay controls loop muted playsinline
                                    preload="metadata" aria-label="Synthetic values changing across the cortical surface"></video>
-                            <figcaption>I swapped in random noise for this demo to keep the musicians' scans private.</figcaption>
+                            <figcaption>This is just a general demo showing random noise.</figcaption>
                         </figure>
                     </div>
                 </div>
@@ -703,8 +715,9 @@
                     <p class="note">
                         <strong>Fun fact</strong><br>
                         I learned about triangle rasterization while implementing the PS1 GPU in Engram.
-                        That's how I drew the <a href="#brains">three brains up top</a> in JavaScript.
-                        You can literally <a href="rasterize.js" target="_blank" rel="noopener">check the page source</a>.
+                        That's how I drew the <a href="#brains">three brains up top</a> in JavaScript that gets rendered
+                        when the <a href="rasterize.js" target="_blank" rel="noopener">page loads</a>.
+                        Graphics programming is actually pretty interesting.
                     </p>
                 </div>
             </section>
@@ -751,9 +764,9 @@
                                 <p class="detail">Johns Hopkins University School of Medicine</p>
 
                                 <p class="note">
-                                    I automated the processing of terabytes of fMRI scans for two drug studies.
-                                    I also packaged <a href="https://github.com/donishadsmith/NeuroPipelines"
-                                    target="_blank" rel="noopener">13 lab tools</a> into a Windows app. Colleagues can generate
+                                    I created pipelines to run on the HPC in order to automate the processing of terabytes of fMRI scans for two drug studies,
+                                    from preprocessing to second-level findings. For the non-fMRI pipeline part, I packaged <a href="https://github.com/donishadsmith/NeuroPipelines"
+                                    target="_blank" rel="noopener">13 lab tools</a> into a Windows executable so that my labmates can generate
                                     task timing files, extract scores from PDFs, and merge datasets without installing Python.
                                 </p>
                             </article>
@@ -766,14 +779,11 @@
                                 <p class="detail">Florida International University</p>
 
                                 <p class="note">
-                                    To study how learning affected brain activity, I used NeuroCAPs to compare fMRI scans from
-                                    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12357887/"
-                                    target="_blank" rel="noopener">90 university physics students</a> before and after a semester of instruction.
-                                </p>
-
-                                <p class="note">
-                                    I designed and taught an R workshop on data analysis and visualization for 10+ graduate students.
-                                    For an ABCD Study task force, I analyzed workforce demographics and prepared figures.
+                                    I created <a href="https://github.com/donishadsmith/neurocaps" target="_blank" rel="noopener">NeuroCAPs</a> to
+                                    compare fMRI scans from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12357887/"target="_blank" rel="noopener">
+                                    90 university physics students</a> before and after a semester of physics learning. In addition, I designed and taught
+                                    an R workshop on data analysis and visualization for 10+ graduate students and analyzed workforce demographics plus prepared
+                                    figures to presented my findings to an ABCD Study task force
                                 </p>
                             </article>
 
@@ -902,7 +912,8 @@
 
         <script src="fetch.js"></script>
         <script src="rasterize.js"></script>
-        <script src="goof_and_gaffs.js"></script>
+        <script src="goofs_and_gaffs.js"></script>
         <script src="theme.js"></script>
+        <script src="videos.js"></script>
     </body>
 </html>
