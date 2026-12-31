@@ -124,7 +124,17 @@
                 font-weight: bold;
             }
 
-            html:has(#goofs_and_gaffs:popover-open) {
+            html:has(#goofs_and_gaffs[open]) {
+                overflow: hidden;
+            }
+
+            #goofs_and_gaffs .dismiss {
+                display: block;
+                padding: 0;
+                background: none;
+                border: none;
+                font: inherit;
+                color: inherit;
                 cursor: pointer;
             }
 
@@ -511,6 +521,10 @@
                 cursor: pointer;
             }
 
+            #secret_toggle:hover {
+                cursor: pointer;
+            }
+
             #real_toggle:focus-visible {
                 opacity: 1 !important;
             }
@@ -566,24 +580,24 @@
                 </nav>
 
                 <!-- always commit to the bit -->
-                <button class="theme_toggle to_light" popovertarget="goofs_and_gaffs">
+                <button class="theme_toggle to_light" type="button" aria-haspopup="dialog">
                     <img src="assets/sun.svg" width="16" height="16" alt="">
                     Light mode
                 </button>
 
-                <button class="theme_toggle to_dark" popovertarget="goofs_and_gaffs">
+                <button class="theme_toggle to_dark" type="button" aria-haspopup="dialog">
                     <img src="assets/moon.svg" width="16" height="16" alt="">
                     Dark mode
                 </button>
             </div>
 
-            <div id="goofs_and_gaffs" popover="auto" onclick="this.hidePopover()">
-                <p>No. :)</p>
+            <dialog id="goofs_and_gaffs" aria-label="Theme" onclick="this.close()">
+                <button class="dismiss" type="button" aria-label="No. :) Close" autofocus>No. :)</button>
 
-                <button id="real_toggle" type="button" disabled="" popovertarget="goofs_and_gaffs" popovertargetaction="hide">
+                <button id="real_toggle" type="button" disabled>
                     Fine. This is the real toggle. :/
                 </button>
-            </div>
+            </dialog>
 
             <header class="intro">
                 <div class="intro_left">
@@ -597,7 +611,7 @@
                         an open-source Python package for fMRI brain-state analysis. I published the
                         <a href="https://doi.org/10.21105/joss.08196" target="_blank" rel="noopener">software paper</a>
                         in the <em>Journal of Open Source Software</em>.
-                        For fun, I'm building <a href="#engram">Engram</a>, a multi-system emulator in Rust.
+                        For fun, I <em id="secret_toggle">toggle</em> between building <a href="#engram">Engram</a>, my multi-system emulator in Rust, or learning about computer hardware.
                     </p>
 
                     <div class="link_row">
