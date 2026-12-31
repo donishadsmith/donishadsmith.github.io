@@ -163,7 +163,7 @@ function render(ctx, vertices, faces, center, mode) {
             normal.z * light.z
         );
 
-        const gray = 40 + 215 * Math.max(0, dot);
+        const gray = 255 * Math.max(0, dot);
 
         for (const vertex of [vertex_0, vertex_1, vertex_2]) {
             vertex.r = gray;
