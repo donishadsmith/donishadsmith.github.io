@@ -39,6 +39,10 @@
                 height: auto;
             }
 
+            #brain_0:hover, #brain_1:hover, #brain_2:hover {
+                cursor: pointer;
+            }
+
             #brain_2 {
                 image-rendering: pixelated;
             }
@@ -549,11 +553,11 @@
         <div class="page">
 
             <div class="brain_pics" id="brains" role="img">
-                <canvas id="brain_0" width="640" height="480"></canvas>
+                <canvas id="brain_0" title="Yes, it's clickable" width="640" height="480"></canvas>
 
-                <canvas id="brain_1" width="640" height="480"></canvas>
+                <canvas id="brain_1" title="Yes, it's clickable" width="640" height="480"></canvas>
 
-                <canvas id="brain_2" width="80" height="60"></canvas>
+                <canvas id="brain_2" title="Yes, it's clickable" width="80" height="60"></canvas>
             </div>
 
             <div class="menu_bar">
@@ -703,7 +707,7 @@
                     <p class="note">
                         <strong>Fun fact</strong><br>
                         I learned about triangle rasterization while implementing the PS1 GPU in Engram.
-                        That's how I drew the <a href="#brains">three brains up top</a> in JavaScript that gets rendered
+                        That's how I drew the <a href="#brains" id="auto_flip">three brains up top</a> in JavaScript that gets rendered
                         when the <a href="rasterize.js" target="_blank" rel="noopener">page loads</a>.
                         Graphics programming is actually pretty interesting.
                     </p>

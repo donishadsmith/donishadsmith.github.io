@@ -1,4 +1,7 @@
+
 // essentially using PS1/Rasterization concepts (unlike ps1 this needs to consider depth) to make gb-like brain
+const BRAINS = new Map();
+const AUTO_FLIP = document.getElementById("auto_flip");
 
 const DMG = [
     [24, 57, 47],
@@ -8,13 +11,10 @@ const DMG = [
 ];
 
 class Vertex {
-    constructor(x, y, z, r, g, b) {
+    constructor(x, y, z) {
         this.x = x;
         this.y = y;
         this.z = z;
-        this.r = r;
-        this.g = g;
-        this.b = b;
     }
 }
 
@@ -70,7 +70,13 @@ async function load_surface() {
     const points_data = arrays[0].querySelector("Data").textContent.trim();
     const faces_data = arrays[1].querySelector("Data").textContent.trim();
 
-    const {vertices, faces} = await get_components(points_data, faces_data);
+    const results = await Promise.all([
+        decode(points_data, Float32Array),
+        decode(faces_data, Int32Array)
+    ]);
+
+    const vertices = results[0];
+    const faces = results[1];
 
     //console.log(vertices);
     //console.log(faces);
@@ -112,11 +118,12 @@ function surface_center(vertices) {
     return {center_y, center_z};
 }
 
-function render(ctx, vertices, faces, center, mode) {
+function render(ctx, vertices, faces, center, mode, is_medial) {
     const {width, height} = ctx.canvas;
     const {center_y, center_z} = center;
     const wireframe = mode === "wireframe";
-    const light = { x: -0.8, y: 0, z: 0.6 };
+    const direction = is_medial ? 1 : -1;
+    const light = { x: 0.8 * direction, y: 0, z: 0.6 };
 
     const frame_buffer = ctx.createImageData(width, height);
     const depth_buffer = new Float32Array(width * height).fill(-Infinity);
@@ -127,9 +134,9 @@ function render(ctx, vertices, faces, center, mode) {
         let v1 = faces[index + 1] * 3;
         let v2 = faces[index + 2] * 3;
 
-        let vertex_0 = new Vertex(vertices[v0], vertices[v0 + 1], vertices[v0 + 2], 0, 0, 0);
-        let vertex_1 = new Vertex(vertices[v1], vertices[v1 + 1], vertices[v1 + 2], 128, 128, 128);
-        let vertex_2 = new Vertex(vertices[v2], vertices[v2 + 1], vertices[v2 + 2], 255, 255, 255);
+        let vertex_0 = new Vertex(vertices[v0], vertices[v0 + 1], vertices[v0 + 2]);
+        let vertex_1 = new Vertex(vertices[v1], vertices[v1 + 1], vertices[v1 + 2]);
+        let vertex_2 = new Vertex(vertices[v2], vertices[v2 + 1], vertices[v2 + 2]);
 
         const u = {
             x: vertex_1.x - vertex_0.x,
@@ -166,15 +173,11 @@ function render(ctx, vertices, faces, center, mode) {
         const gray = 255 * Math.max(0, dot);
 
         for (const vertex of [vertex_0, vertex_1, vertex_2]) {
-            vertex.r = gray;
-            vertex.g = gray;
-            vertex.b = gray;
-
             const {x, y, z} = vertex;
 
-            vertex.x = width / 2 - 3 * (y - center_y);
+            vertex.x = width / 2 + direction * 3 * (y - center_y);
             vertex.y = height / 2 - 3 * (z - center_z);
-            vertex.z = -x;
+            vertex.z = direction * x;
         }
 
         let area = edge_cross(vertex_0, vertex_1, vertex_2);
@@ -233,25 +236,7 @@ function render(ctx, vertices, faces, center, mode) {
 
                             frame_buffer.data.set([gray, gray, gray, alpha], pixel * 4);
                         } else {
-                            let r = (
-                                weight_0 * vertex_0.r +
-                                weight_1 * vertex_1.r +
-                                weight_2 * vertex_2.r
-                            ) / area;
-
-                            let g = (
-                                weight_0 * vertex_0.g +
-                                weight_1 * vertex_1.g +
-                                weight_2 * vertex_2.g
-                            ) / area;
-
-                            let b = (
-                                weight_0 * vertex_0.b +
-                                weight_1 * vertex_1.b +
-                                weight_2 * vertex_2.b
-                            ) / area;
-
-                            frame_buffer.data.set([r, g, b, 255], pixel * 4);
+                            frame_buffer.data.set([gray, gray, gray, 255], pixel * 4);
                         }
                     }
                 }
@@ -267,38 +252,95 @@ function render(ctx, vertices, faces, center, mode) {
         }
     }
 
-    ctx.putImageData(frame_buffer, 0, 0);
+    return frame_buffer;
 }
 
 (async () => {
+    const start_time = performance.now();
+
     const brain_0 = document.getElementById("brain_0").getContext("2d");
     const brain_1 = document.getElementById("brain_1").getContext("2d");
 
     const {vertices, faces} = await load_surface();
+    const wire_promise = await simplify_faces(vertices, faces, 2600);
     const center = surface_center(vertices);
-    render(brain_0, vertices, faces, center, "shaded");
+    const lateral_brain_0 = render(brain_0, vertices, faces, center, "shaded", false);
+    const medial_brain_0 = render(brain_0, vertices, faces, center, "shaded", true);
+
+    BRAINS.set("brain_0", {
+        lateral: lateral_brain_0,
+        medial: medial_brain_0,
+        current: "lateral"
+    });
 
     const brain_2 = document.getElementById("brain_2").getContext("2d");
+    const temp_brain_2 = new OffscreenCanvas(brain_2.canvas.width, brain_2.canvas.height).getContext("2d");
 
     const {width, height} = brain_2.canvas;
 
     brain_2.imageSmoothingQuality = "high";
-    brain_2.drawImage(brain_0.canvas, 0, 0, width, height);
+    temp_brain_2.imageSmoothingQuality = "high";
 
-    const frame_buffer = brain_2.getImageData(0, 0, width, height);
-    const data = frame_buffer.data;
+    BRAINS.set("brain_2", {
+        current: "lateral"
+    });
+    const buffer = new OffscreenCanvas(brain_0.canvas.width, brain_0.canvas.height);
+    const temp_brain_0 = buffer.getContext("2d");
+    for (const view of ["medial", "lateral"]) {
+        const frame = BRAINS.get("brain_0")[view];
 
-    for (let i = 0; i < data.length; i += 4) {
-        if (data[i + 3] === 0) continue;
+        temp_brain_0.putImageData(frame, 0, 0);
 
-        const gray = data[i];
-        const shade = Math.floor(gray / 64);
+        temp_brain_2.clearRect(0, 0, width, height);
+        temp_brain_2.drawImage(buffer, 0, 0, width, height);
 
-        data.set(DMG[shade], i);
+        const frame_buffer = temp_brain_2.getImageData(0, 0, width, height);
+        const data = frame_buffer.data;
+        for (let i = 0; i < data.length; i += 4) {
+            if (data[i + 3] === 0) continue;
+
+            const gray = data[i];
+            const shade = Math.floor(gray / 64);
+
+            data.set(DMG[shade], i);
+        }
+
+        BRAINS.get("brain_2")[view] = frame_buffer;
     }
 
-    brain_2.putImageData(frame_buffer, 0, 0);
+    const wire_faces = await wire_promise;
+    const lateral_brain_1 = render(brain_1, vertices, wire_faces, center, "wireframe", false);
+    const medial_brain_1 = render(brain_1, vertices, wire_faces, center, "wireframe", true);
 
-    const wire_faces = await simplify_faces(vertices, faces, 2600);
-    render(brain_1, vertices, wire_faces, center, "wireframe");
+    BRAINS.set("brain_1", {
+        lateral: lateral_brain_1,
+        medial: medial_brain_1,
+        current: "lateral"
+    });
+
+    for (const ctx of [brain_0, brain_1, brain_2]) {
+        const brain = BRAINS.get(ctx.canvas.id);
+
+        ctx.putImageData(brain[brain.current], 0, 0);
+
+        ctx.canvas.addEventListener("click", () => {
+            brain.current = brain.current === "lateral" ? "medial": "lateral";
+
+            ctx.putImageData(brain[brain.current], 0, 0);
+        });
+    }
+
+    AUTO_FLIP.addEventListener("click", () => {
+        for (const ctx of [brain_0, brain_1, brain_2]) {
+            const brain = BRAINS.get(ctx.canvas.id);
+
+            brain.current = brain.current === "lateral" ? "medial": "lateral";
+
+            ctx.putImageData(brain[brain.current], 0, 0);
+        }
+    });
+
+    const end_time = performance.now();
+    console.log(`Rendered in ${(end_time - start_time)} ms`);
 })();
+
