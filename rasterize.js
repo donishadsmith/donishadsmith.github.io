@@ -3,6 +3,9 @@
 const BRAINS = new Map();
 const AUTO_FLIP = document.getElementById("auto_flip");
 
+var TOUCH_X0 = 0;
+var TOUCH_X1 = 0;
+
 const DMG = [
     [24, 57, 47],
     [63, 115, 89],
@@ -335,6 +338,44 @@ function render(ctx, vertices, faces, center, mode, is_medial) {
             const brain = BRAINS.get(ctx.canvas.id);
 
             brain.current = brain.current === "lateral" ? "medial": "lateral";
+
+            ctx.putImageData(brain[brain.current], 0, 0);
+        }
+    });
+
+    document.addEventListener("touchstart", (event) => {
+        TOUCH_X0 = event.touches[0].screenX;
+    });
+
+    document.addEventListener("touchend", (event) => {
+        TOUCH_X1 = event.changedTouches[0].screenX;
+
+        const dx = TOUCH_X1 - TOUCH_X0;
+
+        if (Math.abs(dx) < 30) {
+            return;
+        }
+
+        for (const ctx of [brain_0, brain_1, brain_2]) {
+            const brain = BRAINS.get(ctx.canvas.id);
+
+            brain.current = dx > 0 ? "medial" : "lateral";
+
+            ctx.putImageData(brain[brain.current], 0, 0);
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+            event.preventDefault();
+
+            return;
+        }
+
+        for (const ctx of [brain_0, brain_1, brain_2]) {
+            const brain = BRAINS.get(ctx.canvas.id);
+
+            brain.current = event.key === "ArrowLeft" ? "lateral" : "medial";
 
             ctx.putImageData(brain[brain.current], 0, 0);
         }

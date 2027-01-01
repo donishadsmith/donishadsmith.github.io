@@ -2,7 +2,7 @@
     {
         "when": "Python",
         "title": "NeuroCAPs",
-        "detail": "A Python package for co-activation pattern analysis of resting-state and task-based fMRI data. It uses k-means clustering to identify recurring brain states. You can measure how long each state lasts, how often it recurs, and which state tends to follow it.",
+        "detail": "A Python package for co-activation pattern analysis of resting-state and task-based fMRI data. It uses k-means clustering to identify recurring brain states and offers options to compute statistics (e.g. state persistence, occupancy, transition probablility) and create visualizations (e.g. cosine similarity network plots, surface plots, heatmaps)",
         "note": "Other research groups have used NeuroCAPs in studies of autism and obsessive-compulsive disorder.",
         "links": [
             {
