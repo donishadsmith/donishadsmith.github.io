@@ -301,6 +301,4 @@ function render(ctx, vertices, faces, center, mode) {
 
     const wire_faces = await simplify_faces(vertices, faces, 2600);
     render(brain_1, vertices, wire_faces, center, "wireframe");
-
-    render(brain_0, vertices, faces, center, "shaded");
 })();
