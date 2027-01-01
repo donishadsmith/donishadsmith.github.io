@@ -366,7 +366,7 @@ function render(ctx, vertices, faces, center, mode, is_medial) {
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+        if (!["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(event.key)) {
             event.preventDefault();
 
             return;
@@ -375,7 +375,7 @@ function render(ctx, vertices, faces, center, mode, is_medial) {
         for (const ctx of [brain_0, brain_1, brain_2]) {
             const brain = BRAINS.get(ctx.canvas.id);
 
-            brain.current = event.key === "ArrowLeft" ? "lateral" : "medial";
+            brain.current = ["ArrowLeft", "a", "A"].includes(event.key) ? "lateral" : "medial";
 
             ctx.putImageData(brain[brain.current], 0, 0);
         }
