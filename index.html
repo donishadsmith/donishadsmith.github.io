@@ -219,10 +219,14 @@
                 padding-bottom: 56px;
             }
 
-            .portrait {
+            #portrait {
                 width: 375px;
                 max-width: 100%;
                 height: auto;
+            }
+
+            #portrait:hover {
+                cursor: pointer;
             }
 
             .role {
@@ -636,7 +640,7 @@
                     </div>
                 </div>
 
-                <img class="portrait" src="assets/pic.jpg" width="1024" height="770" alt="Donisha Smith">
+                <canvas id="portrait" title="Yes, it's clickable. Dithering!!!" width="1024" height="770"></canvas>
             </header>
 
             <section class="cool" id="cool">
@@ -913,5 +917,6 @@
         <script src="goofs_and_gaffs.js"></script>
         <script src="theme.js"></script>
         <script src="videos.js"></script>
+        <script src="dither.js"></script>
     </body>
 </html>
