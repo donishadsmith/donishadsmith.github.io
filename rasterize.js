@@ -89,8 +89,6 @@ async function load_surface() {
 
 // no way am i doing decimation from scratch
 async function simplify_faces(vertices, faces, target_triangles) {
-    if (faces.length <= target_triangles * 3) return faces;
-
     const {MeshoptSimplifier} = await import(
         "https://cdn.jsdelivr.net/npm/meshoptimizer@1.0.1/meshopt_simplifier.js"
     );
@@ -265,7 +263,7 @@ function render(ctx, vertices, faces, center, mode, is_medial) {
     const brain_1 = document.getElementById("brain_1").getContext("2d");
 
     const {vertices, faces} = await load_surface();
-    const wire_promise = await simplify_faces(vertices, faces, 2600);
+    const wire_promise = simplify_faces(vertices, faces, 1337);
     const center = surface_center(vertices);
     const lateral_brain_0 = render(brain_0, vertices, faces, center, "shaded", false);
     const medial_brain_0 = render(brain_0, vertices, faces, center, "shaded", true);
@@ -352,9 +350,7 @@ function render(ctx, vertices, faces, center, mode, is_medial) {
 
         const dx = TOUCH_X1 - TOUCH_X0;
 
-        if (Math.abs(dx) < 30) {
-            return;
-        }
+        if (Math.abs(dx) < 30) return
 
         for (const ctx of [brain_0, brain_1, brain_2]) {
             const brain = BRAINS.get(ctx.canvas.id);
@@ -366,11 +362,7 @@ function render(ctx, vertices, faces, center, mode, is_medial) {
     });
 
     document.addEventListener("keydown", (event) => {
-        if (!["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(event.key)) {
-            event.preventDefault();
-
-            return;
-        }
+        if (!["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(event.key)) return;
 
         for (const ctx of [brain_0, brain_1, brain_2]) {
             const brain = BRAINS.get(ctx.canvas.id);
